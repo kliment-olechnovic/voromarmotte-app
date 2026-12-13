@@ -27,9 +27,23 @@ fi
 readonly TMPLDIR=$(mktemp -d)
 trap "rm -r $TMPLDIR" EXIT
 
+
+AKBPSLAYEREDLIB="./akbps_protein_protein_config_bundle/akbps_config_bundle/akbps_layered_lib"
+AKBPSLAYEREDLIBWEIGHTS="./akbps_protein_protein_config_bundle/akbps_config_bundle/akbps_layered_lib_weights"
+
+if [ -n "$CUSTOM_AKBPSLAYEREDLIB" ]
+then
+	AKBPSLAYEREDLIB="$CUSTOM_AKBPSLAYEREDLIB"
+fi
+
+if [ -n "$CUSTOM_AKBPSLAYEREDLIBWEIGHTS" ]
+then
+	AKBPSLAYEREDLIBWEIGHTS="$CUSTOM_AKBPSLAYEREDLIBWEIGHTS"
+fi
+
 ./voronota-js-vcblocks-simple \
-  --akbps-layered-lib "./akbps_protein_protein_config_bundle/akbps_config_bundle/akbps_layered_lib" \
-  --akbps-layered-lib-weights "./akbps_protein_protein_config_bundle/akbps_config_bundle/akbps_layered_lib_weights" \
+  --akbps-layered-lib "$AKBPSLAYEREDLIB" \
+  --akbps-layered-lib-weights "$AKBPSLAYEREDLIBWEIGHTS" \
   --input "$INFILE" \
   --standardization "./training_columns_mean_and_sd_values.tsv" \
   --subselect-contacts "(([-min-seq-sep 6]) and (${SUBSELECETIONOFCONTACTS}))" \
